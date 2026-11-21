@@ -27,10 +27,10 @@ entity axil_regs is
     --
     s_axil : view s_axil_view;
     --
-    regs_in  : in    slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
-    regs_out : out   slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
-    regs_rd  : out   sl_arr_t(0 to G_NUM_REGS - 1);
-    regs_wr  : out   sl_arr_t(0 to G_NUM_REGS - 1)
+    regs_s2m : in    slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
+    regs_m2s : out   slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
+    regs_rdp : out   sl_arr_t(0 to G_NUM_REGS - 1);
+    regs_wrp : out   sl_arr_t(0 to G_NUM_REGS - 1)
   );
 end entity;
 
@@ -62,10 +62,10 @@ begin
     clk      => clk,
     srst     => srst,
     s_lcl    => lcl,
-    regs_in  => regs_in,
-    regs_out => regs_out,
-    regs_rd  => regs_rd,
-    regs_wr  => regs_wr
+    regs_s2m => regs_s2m,
+    regs_m2s => regs_m2s,
+    regs_rdp => regs_rdp,
+    regs_wrp => regs_wrp
   );
 
 end architecture;

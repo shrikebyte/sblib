@@ -20,10 +20,10 @@ entity tribuf is
     G_WIDTH : positive
   );
   port (
-    i  : out   std_ulogic_vector(G_WIDTH - 1 downto 0);
-    o  : in    std_ulogic_vector(G_WIDTH - 1 downto 0);
-    t  : in    std_ulogic_vector(G_WIDTH - 1 downto 0);
-    io : inout std_ulogic_vector(G_WIDTH - 1 downto 0) -- pad
+    i   : out   std_ulogic_vector(G_WIDTH - 1 downto 0);
+    o   : in    std_ulogic_vector(G_WIDTH - 1 downto 0);
+    t   : in    std_ulogic_vector(G_WIDTH - 1 downto 0);
+    pad : inout std_ulogic_vector(G_WIDTH - 1 downto 0)
   );
 end entity;
 
@@ -31,10 +31,9 @@ architecture rtl of tribuf is
 
 begin
 
-  i <= io;
-
   gen_bufs : for j in 0 to G_WIDTH - 1 generate
-    io(j) <= 'Z' when t(j) else o(j);
+    pad(j) <= 'Z' when t(j) else o(j);
+    i(j)   <= pad(j);
   end generate;
 
 end architecture;

@@ -27,10 +27,10 @@ entity lcl_regs is
     --
     s_lcl : view s_lcl_view;
     --
-    regs_in  : in    slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
-    regs_out : out   slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
-    regs_rd  : out   sl_arr_t(0 to G_NUM_REGS - 1);
-    regs_wr  : out   sl_arr_t(0 to G_NUM_REGS - 1)
+    regs_s2m : in    slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
+    regs_m2s : out   slv_arr_t(0 to G_NUM_REGS - 1)(AXIL_DATA_RANGE);
+    regs_rdp : out   sl_arr_t(0 to G_NUM_REGS - 1);
+    regs_wrp : out   sl_arr_t(0 to G_NUM_REGS - 1)
   );
 end entity;
 
@@ -48,13 +48,13 @@ begin
   -- ---------------------------------------------------------------------------
   wr_sel   <= to_integer(unsigned(s_lcl.waddr(ADDR_HI_BIT downto ADDR_LO_BIT)));
   rd_sel   <= to_integer(unsigned(s_lcl.raddr(ADDR_HI_BIT downto ADDR_LO_BIT)));
-  regs_out <= reg_file;
+  regs_m2s <= reg_file;
 
   -- ---------------------------------------------------------------------------
   prc_write : process (clk) is begin
     if rising_edge(clk) then
       s_lcl.werr <= '0';
-      regs_wr    <= (others => '0');
+      regs_wrp   <= (others => '0');
 
       for i in 0 to G_NUM_REGS - 1 loop
         case G_MODES(i) is
@@ -62,7 +62,7 @@ begin
             reg_file(i) <= G_RST_VALS(i);
 
           when REG_RW1C =>
-            reg_file(i) <= reg_file(i) or regs_in(i);
+            reg_file(i) <= reg_file(i) or regs_s2m(i);
 
           when others =>
             null;
@@ -72,7 +72,7 @@ begin
 
       if s_lcl.wen then
         if wr_sel < G_NUM_REGS then
-          regs_wr(wr_sel) <= '1';
+          regs_wrp(wr_sel) <= '1';
 
           case G_MODES(wr_sel) is
             when REG_WO | REG_RW | REG_WP | REG_RWP =>
@@ -104,7 +104,7 @@ begin
 
       if srst then
         s_lcl.werr <= '0';
-        regs_wr    <= (others => '0');
+        regs_wrp   <= (others => '0');
         reg_file   <= G_RST_VALS;
       end if;
     end if;
@@ -114,15 +114,15 @@ begin
   prc_read : process (clk) is begin
     if rising_edge(clk) then
       s_lcl.rerr <= '0';
-      regs_rd    <= (others => '0');
+      regs_rdp   <= (others => '0');
 
       if s_lcl.ren then
         if rd_sel < G_NUM_REGS then
-          regs_rd(rd_sel) <= '1';
+          regs_rdp(rd_sel) <= '1';
 
           case G_MODES(rd_sel) is
             when REG_RO | REG_RWP =>
-              s_lcl.rdata <= regs_in(rd_sel);
+              s_lcl.rdata <= regs_s2m(rd_sel);
             when REG_RW | REG_RW1C =>
               s_lcl.rdata <= reg_file(rd_sel);
             when others =>
@@ -136,7 +136,7 @@ begin
 
       if srst then
         s_lcl.rerr <= '0';
-        regs_rd    <= (others => '0');
+        regs_rdp   <= (others => '0');
       end if;
     end if;
   end process;
