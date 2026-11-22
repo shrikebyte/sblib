@@ -7,6 +7,9 @@
 --# Licensed under the Apache 2.0 license, see LICENSE for details.
 --# ============================================================================
 --# AXIL Shared RAM
+--# Dual-port ram with one port attached to an axi-lite interface and the
+--# other port exposed as a native HDL interface. Useful for software / hardware
+--# shared memory.
 --##############################################################################
 
 library ieee;

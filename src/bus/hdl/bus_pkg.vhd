@@ -275,7 +275,7 @@ package bus_pkg is
   type bus_baseaddr_arr_t is array(natural range <>) of bus_baseaddr_t;
 
   -- ---------------------------------------------------------------------------
-  -- Register-modes for register_file
+  -- Register-modes for lcl_regs
   type bus_reg_mode_t is (
     REG_RO,  -- Read-only
     REG_WO,  -- Write-only

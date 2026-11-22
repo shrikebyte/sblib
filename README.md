@@ -2,7 +2,7 @@
 
 [![test](https://github.com/shrikebyte/sblib/actions/workflows/test.yaml/badge.svg)](https://github.com/shrikebyte/sblib/actions/workflows/test.yaml)
 
-This repository holds Shrikebyte's open-source VHDL library of reusable HDL building blocks.
+This repository holds Shrikebyte's modular VHDL library.
 
 ## Getting Started
 
@@ -48,10 +48,33 @@ Run the following command to start the simulation regression. It will run the su
 make sim
 ```
 
-Run the following command to start the synthesis regression.
+Run the following command to start the trial synthesis regression. By default, this sequentially synthesizes each module defined in `scripts/synth.tcl`. Multiple parallel synthesis runs is a potential TODO feature.
+
+For quickly checking the results of just a single module, the `SYNTH` environment variable may be set.
 
 ```sh
+# Run all sequentially
 make synth
+
+# Run a single
+make synth SYNTH=axis_arb
+```
+
+## Directory Structure
+
+```text
+├── build/              # Build outputs (not version controlled)
+│   ├── regs_out/       # Generated register-file outputs
+│   └── vivado_out/     # Vivado trial synthesis outputs
+├── trial_syn/          # Trial synthesis wrappers for complex-generic modules
+├── scripts/            # Build, simulation, and synthesis scripts
+├── src/                # Synthesizable source code
+│   └── <category>/     # Functional category (e.g., axis, bus, dsp)
+│       ├── cnstr/      # Vivado constraints (other tool support TBD)
+│       ├── hdl/        # VHDL source files
+│       └── regs/       # Register-file TOML definitions
+└── test/               # Simulation testbenches
+    └── <category>/     # Testbenches grouped by category
 ```
 
 ## Release Process

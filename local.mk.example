@@ -1,8 +1,12 @@
 # Local machine-specific configuration overrides.
 # Copy this file to 'local.mk' and change the variables to match your
-# configuraiton
+# local machine's configuraiton
 
+### Specify absolute path to Vivado executable
 # VIVADO := /opt/Xilinx/2025.2/Vivado/bin/vivado
 # VIVADO := /mnt/drive/apps/Xilinx/2025.2/Vivado/bin/vivado
 # VIVADO := C:/Xilinx/2025.2/Vivado/bin/vivado
+
+### Specify name of module to run trial synthesis. If this variable is blank,
+### then all modules will be synthesized.
 # SYNTH := axis_fifo_a
