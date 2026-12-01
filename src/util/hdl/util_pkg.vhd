@@ -187,6 +187,10 @@ package util_pkg is
     val : natural range 0 to 15
   ) return character;
 
+  function negate_saturate (
+    arg : u_signed
+  ) return u_signed;
+
 end package;
 
 package body util_pkg is
@@ -733,6 +737,31 @@ package body util_pkg is
         return '0';
     end case;
 
+  end function;
+
+  function negate_saturate (
+    arg : u_signed
+  ) return u_signed is
+    constant W       : integer := arg'length;
+    variable min_val : u_signed(W - 1 downto 0);
+    variable max_val : u_signed(W - 1 downto 0);
+  begin
+
+    if W <= 1 then
+      report "negate_saturate: Signed input is only one bit wide - this doesn't make sense."
+        severity warning;
+      return arg;
+    end if;
+
+    min_val(W - 2 downto 0) := (others => '0');
+    min_val(W - 1)          := '1';
+    max_val                 := not min_val;
+
+    if arg = min_val then
+      return max_val;
+    else
+      return -arg;
+    end if;
   end function;
 
 end package body;
